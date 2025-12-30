@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Unified System for AgriTech | BigChange Strategic Proposal</title>
+
+    <style>
+
+        :root {
+
+            --bc-energy-blue: #0072CE;
+
+            --bc-navy: #0A2240;
+
+            --bc-green: #28E289;
+
+            --bc-orange: #FF6B00;
+
+            --bc-light-grey: #F4F6F8;
+
+            --bc-white: #FFFFFF;
+
+            --bc-charcoal: #282922;
+
+            --border-radius: 0.75rem;
+
+            --box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+
+            --transition-speed: 0.3s;
+
+        }
+
+
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+
+            font-family: system-ui, -apple-system, sans-serif;
+
+            background-color: var(--bc-white);
+
+            color: var(--bc-charcoal);
+
+            line-height: 1.6;
+
+        }
+
+
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+        section { padding: 4rem 0; }
+
+        h1, h2, h3 { color: var(--bc-navy); line-height: 1.2; margin-bottom: 1rem; }
+
+        
+
+        /* Hero Section */
+
+        #hero {
+
+            background-color: var(--bc-navy);
+
+            color: var(--bc-white);
+
+            padding: 5rem 0;
+
+            text-align: center;
+
+        }
+
+        #hero h1 { color: var(--bc-white); font-size: 2.8rem; margin-top: 2rem; }
+
+        #hero p { font-size: 1.2rem; opacity: 0.9; max-width: 700px; margin: 1.5rem auto; }
+
+        .btn {
+
+            display: inline-block;
+
+            padding: 0.8rem 2rem;
+
+            border-radius: var(--border-radius);
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+            cursor: pointer;
+
+        }
+
+        .btn-primary { background-color: var(--bc-energy-blue); color: var(--bc-white); }
+
+        .btn-secondary { border: 2px solid var(--bc-white); color: var(--bc-white); margin-left: 1rem; }
+
+
+
+        /* Comparison Cards */
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+        .card { padding: 2.5rem; border-radius: var(--border-radius); height: 100%; }
+
+        .current-card { background-color: #f9fafb; border-left: 5px solid var(--bc-orange); }
+
+        .future-card { background-color: rgba(0, 114, 206, 0.05); border-left: 5px solid var(--bc-energy-blue); }
+
+        ul { list-style: none; margin-top: 1.5rem; }
+
+        li { margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; }
+
+        .current-card li::before { content: '✕'; position: absolute; left: 0; color: var(--bc-orange); font-weight: bold; }
+
+        .future-card li::before { content: '✓'; position: absolute; left: 0; color: var(--bc-energy-blue); font-weight: bold; }
+
+
+
+        /* Roadmap Timeline */
+
+        .timeline { position: relative; padding-left: 3rem; border-left: 4px solid var(--bc-energy-blue); margin: 2rem 0; }
+
+        .timeline-item { margin-bottom: 2.5rem; position: relative; }
+
+        .timeline-item::before { 
+
+            content: ''; position: absolute; left: -3.6rem; top: 0.2rem; 
+
+            width: 1.2rem; height: 1.2rem; border-radius: 50%; 
+
+            background: var(--bc-white); border: 4px solid var(--bc-energy-blue); 
+
+        }
+
+        .step-label { font-size: 0.75rem; font-weight: 800; color: var(--bc-energy-blue); text-transform: uppercase; }
+
+
+
+        /* Pricing Section */
+
+        #pricing { background-color: var(--bc-light-grey); }
+
+        .price-grid { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem; }
+
+        .price-card { 
+
+            background: var(--bc-white); padding: 3rem; border-radius: var(--border-radius); 
+
+            width: 100%; max-width: 450px; text-align: center; box-shadow: var(--box-shadow);
+
+            border: 2px solid transparent; position: relative;
+
+        }
+
+        .featured { border-color: var(--bc-energy-blue); transform: scale(1.05); }
+
+        .badge { 
+
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%); 
+
+            background: var(--bc-energy-blue); color: var(--bc-white); 
+
+            padding: 0.3rem 1.2rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold;
+
+        }
+
+        .price-amt { font-size: 3rem; font-weight: 800; color: var(--bc-navy); }
+
+        .price-sub { font-size: 1rem; color: #666; margin-bottom: 2rem; }
+
+        .line-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+
+
+
+        footer { background: var(--bc-navy); color: var(--bc-white); text-align: center; padding: 4rem 0; }
+
+
+
+        @media (max-width: 768px) {
+
+            .grid { grid-template-columns: 1fr; }
+
+            .price-card { transform: none !important; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <header id="hero">
+
+        <div class="container">
+
+            <img src="https://2591358.fs1.hubspotusercontent-na1.net/hubfs/2591358/BigChange/BigChange-Horz_RGB_EnergyBlue_Custom.png" alt="BigChange" style="height: 60px; filter: brightness(0) invert(1);">
+
+            <h1>A Unified System for AgriTech</h1>
+
+            <p>Moving from fragmented data silos to a single, real-time platform.</p>
+
+            <div style="margin-top: 2rem;">
+
+                <a href="#roadmap" class="btn btn-primary">View Implementation Roadmap</a>
+
+                <a href="#pricing" class="btn btn-secondary">See Investment Options</a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <section>
+
+        <div class="container">
+
+            <div class="grid">
+
+                <div class="card current-card">
+
+                    <h3>Current State Issues</h3>
+
+                    <ul>
+
+                        <li><strong>Data Silos:</strong> Customer and job data held in disconnected spreadsheets and apps, causing manual duplication.</li>
+
+                        <li><strong>Compliance Risks:</strong> Difficulty maintaining a clear audit trail of electrical safety and ventilation standards.</li>
+
+                        <li><strong>Invoicing Gaps:</strong> Excessive lag between job completion on site and invoice generation in the office.</li>
+
+                        <li><strong>Budget Blindspots:</strong> Manual tracking of job performance against budget makes it hard to see real-time profitability.</li>
+
+                    </ul>
+
+                </div>
+
+                <div class="card future-card">
+
+                    <h3>The BigChange Future</h3>
+
+                    <ul>
+
+                        <li><strong>Digital Job Sheets:</strong> Full referenceability of all completed works, accessible from any device instantly.</li>
+
+                        <li><strong>Bespoke Reports:</strong> Industry-specific electrical certificates and ventilation reports built directly into the app.</li>
+
+                        <li><strong>Cloud Architecture:</strong> Real-time information flow between the back-office and technicians on site.</li>
+
+                        <li><strong>Intelligent Scheduling:</strong> Seamless management of reactive emergency repairs and recurring maintenance work.</li>
+
+                        <li><strong>Centralised CRM:</strong> One source of truth for all customer history, financial data, and site records.</li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="roadmap" style="background-color: #fff;">
+
+        <div class="container">
+
+            <h2 style="text-align: center; margin-bottom: 3rem;">Your Roadmap to Success</h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <span class="step-label">Phase 1: Kick-off & Alignment</span>
+
+                    <h3>The Project Initiation</h3>
+
+                    <p>We start with a dedicated meeting to map out the "Golden Thread" of your business workflow. You gain immediate access to our <strong>Project Portal</strong> to track progress and <strong>BigChange University</strong> for self-paced staff training.</p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <span class="step-label">Phase 2: Data & Asset Migration</span>
+
+                    <h3>Building the Foundation</h3>
+
+                    <p>We assist in migrating your existing client lists and site data.</p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <span class="step-label">Phase 3: Specialist Configuration</span>
+
+                    <h3>Digital Certificate Build</h3>
+
+                    <p>We build your bespoke electrical test certificates and ventilation audit forms with you.</p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <span class="step-label">Phase 4: Training & Go-Live</span>
+
+                    <h3>Empowering Your Team</h3>
+
+                    <p>Hands-on sessions for office staff and field technicians.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section id="pricing">
+
+        <div class="container">
+
+            <h2 style="text-align: center;">Strategic Investment Overview</h2>
+
+            <p style="text-align: center; margin-bottom: 3rem;">Transparent pricing tailored for the AgriTech team.<br>
+            Implementation & Support package includes 24-hours tailored support from BigChange's Implementation team.</p>
+
+
+            
+
+            <div class="price-grid">
+
+                <div class="price-card">
+
+                    <h3>12-Month Accelerator</h3>
+
+                    <div class="price-amt">£494.80</div>
+
+                    <p class="price-sub">per month (Total for team)</p>
+
+                    <div class="line-item"><span>2x Field Users (w/ Tablets)</span> <span>£199.90</span></div>
+
+                    <div class="line-item"><span>2x Back Office Admins</span> <span>£159.90</span></div>
+
+                    <div class="line-item" style="color: var(--bc-orange);"><span>Implementation & Support</span> <span>£135.00</span></div>
+
+                </div>
+
+
+
+                <div class="price-card featured">
+
+                    <div class="badge">Recommended - Best Value</div>
+
+                    <h3>36-Month Strategic</h3>
+
+                    <div class="price-amt">£359.80</div>
+
+                    <p class="price-sub">per month (Total for team)</p>
+
+                    <div class="line-item"><span>2x Field Users (w/ Tablets)</span> <span>£199.90</span></div>
+
+                    <div class="line-item"><span>2x Back Office Admins</span> <span>£159.90</span></div>
+
+                    <div class="line-item" style="color: var(--bc-green); font-weight: bold;"><span>Implementation & Support</span> <span>WAIVED</span></div>
+
+                    <p style="margin-top: 2rem; font-size: 0.85rem; opacity: 0.7;">Lock in the lowest rate and remove all implementation & support costs.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <footer>
+
+        <div class="container">
+
+            <img src="https://2591358.fs1.hubspotusercontent-na1.net/hubfs/2591358/BigChange/BigChange-Horz_RGB_EnergyBlue_Custom.png" alt="BigChange" style="height: 50px; filter: brightness(0) invert(1); margin-bottom: 1.5rem;">
+
+            <p>&copy; 2025 BigChange. Prepared specifically for AgriTech Ltd.</p>
+
+            <p style="font-size: 0.8rem; opacity: 0.6; margin-top: 1rem;">
+
+                This proposal assumes 2 Field users at £99.95 and 2 Admin users at £79.95.<br>
+
+                All software and hardware included as per the selected agreement.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+</body>
+
+</html>"
